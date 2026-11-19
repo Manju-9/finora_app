@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 // // This is a basic Flutter widget test.
 // //
 // // To perform an interaction with a widget in your test, use the WidgetTester
@@ -29,7 +28,7 @@
 //     expect(find.text('1'), findsOneWidget);
 //   });
 // }
-=======
+
 // This is a basic Flutter widget test.
 //
 // To perform an interaction with a widget in your test, use the WidgetTester
@@ -60,4 +59,3 @@ void main() {
     expect(find.text('1'), findsOneWidget);
   });
 }
->>>>>>> origin/main
