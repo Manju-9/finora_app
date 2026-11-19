@@ -209,7 +209,7 @@ class TapTimerState extends State<TapTimer> {
               ),
             ],
           ),
->>>>>>> origin/main
+
         ),
       ),
     );
