@@ -1,9 +1,4 @@
 import 'package:flutter/material.dart';
-<<<<<<< HEAD
-=======
-import 'package:myapp/pages/home.dart';
-
->>>>>>> origin/main
 
 void main() {
   runApp(const MyApp());
@@ -17,17 +12,13 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
-<<<<<<< HEAD
   bool isDarkMode = false;
-=======
-  bool searching = true;
->>>>>>> origin/main
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-<<<<<<< HEAD
+
       home: Scaffold(
         body: Stack(
           children: [
@@ -111,7 +102,7 @@ class _MyAppState extends State<MyApp> {
                           ),
                         ],
                       ),
-                      Divider(thickness: 1,),
+                      Divider(thickness: 1),
                       ListTile(
                         contentPadding: EdgeInsets.zero,
                         leading: Icon(Icons.nightlight_round_rounded),
@@ -128,7 +119,7 @@ class _MyAppState extends State<MyApp> {
                           },
                         ),
                       ),
-                      Divider(thickness: 1,),
+                      Divider(thickness: 1),
                       ListTile(
                         contentPadding: EdgeInsets.zero,
                         leading: Icon(Icons.person),
@@ -137,25 +128,19 @@ class _MyAppState extends State<MyApp> {
                           style: TextStyle(fontSize: 20),
                         ),
                       ),
-                      Divider(thickness: 1,),
+                      Divider(thickness: 1),
                       ListTile(
                         contentPadding: EdgeInsets.zero,
                         leading: Icon(Icons.settings),
-                        title: Text(
-                          'Settings',
-                          style: TextStyle(fontSize: 20),
-                        ),
+                        title: Text('Settings', style: TextStyle(fontSize: 20)),
                       ),
-                      Divider(thickness: 1,),
+                      Divider(thickness: 1),
                       ListTile(
                         contentPadding: EdgeInsets.zero,
                         leading: Icon(Icons.logout),
-                        title: Text(
-                          'Log out',
-                          style: TextStyle(fontSize: 20),
-                        ),
+                        title: Text('Log out', style: TextStyle(fontSize: 20)),
                       ),
-                      Divider(thickness: 1,),
+                      Divider(thickness: 1),
                     ],
                   ),
                 ),
@@ -167,9 +152,3 @@ class _MyAppState extends State<MyApp> {
     );
   }
 }
-=======
-      home: HomePage(),
-    );
-  }
-}
->>>>>>> origin/main
