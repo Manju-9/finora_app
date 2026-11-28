@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:myapp/data/expenseslist.dart';
 
 class BalanceWidget extends StatelessWidget {
   const BalanceWidget({super.key});
@@ -8,7 +9,7 @@ class BalanceWidget extends StatelessWidget {
     return Center(
       child: Container(
         height: 200,
-        width: 350,
+        width: double.infinity,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(40),
           color: const Color.fromARGB(255, 196, 227, 221),
@@ -16,67 +17,77 @@ class BalanceWidget extends StatelessWidget {
         child: Column(
           children: [
             SizedBox(height: 20),
-            Text('Total Balance',
-            style: TextStyle(
-              fontSize: 15,
-            )
-            ),
-            Text('10,00,000',
-            style: TextStyle(
-              fontSize: 50,
-              fontWeight: FontWeight.bold,
-              fontStyle: FontStyle.normal,
-              )
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Column(
+            ValueListenableBuilder(
+              valueListenable: transactionsNotifier,
+              builder: (context, transactions, child) {
+                final income = transactions
+                    .where((t) => t['type'] == 'Income')
+                    .fold<double>(
+                      0.0,
+                      (sum, t) =>
+                          sum +
+                          (double.tryParse(t['amount'].toString()) ?? 0.0),
+                    );
+
+                final expense = transactions
+                    .where((t) => t['type'] == 'Expense')
+                    .fold<double>(
+                      0.0,
+                      (sum, t) =>
+                          sum +
+                          (double.tryParse(t['amount'].toString()) ?? 0.0),
+                    );
+
+                final balance = income - expense;
+
+                // Your UI starts here
+                return Column(
                   children: [
-                    Text('Income:',
+                    Text('Balance:', style: TextStyle(fontSize: 15)),
+                    Text(
+                      '₹${balance.toStringAsFixed(2)}',
                       style: TextStyle(
-                        fontSize: 10,
+                        fontSize: 30,
+                        fontWeight: FontWeight.bold,
                       ),
                     ),
+                    SizedBox(height: 20,),
                     Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: [
-                        Icon(Icons.arrow_upward_rounded, color: Colors.green),
-                        Text('5,00,000',
-                        style: TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.bold
+                        Column(
+                          children: [
+                            Text('Income:', style: TextStyle(fontSize: 15)),
+                            Text(
+                              '₹${income.toStringAsFixed(1)}',
+                              style: TextStyle(
+                                fontSize: 30,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ],
                         ),
+                        Column(
+                          children: [
+                            Text('Expenses:', style: TextStyle(fontSize: 15)),
+                            Text(
+                              '₹${expense.toStringAsFixed(1)}',
+                              style: TextStyle(
+                                fontSize: 30,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ],
                         ),
                       ],
-                    )
-                  ],
-                ),
-                SizedBox(width: 20,),
-                 Column(
-                   children: [
-                     Text('Expenses:',
-                      style: TextStyle(
-                        fontSize: 10,
-                      ),
                     ),
-                     Row(
-                       children: [
-                         Icon(Icons.arrow_downward_rounded, color: Colors.red),
-                         Text('50,000',
-                          style: TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.bold
-                          ),
-                        ),
-                       ],
-                     ),
-                   ],
-                 ),
-              ],
+                  ],
+                );
+              },
             ),
           ],
         ),
-      )
+      ),
     );
   }
 }
