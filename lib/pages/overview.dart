@@ -1,9 +1,28 @@
 import 'package:flutter/material.dart';
 import 'package:myapp/data/expenseslist.dart';
+import 'package:myapp/db/finora_database.dart';
 import 'package:myapp/pages/homepage.dart';
+import 'package:myapp/widget/balance.dart';
 
-class OverviewPage extends StatelessWidget {
+class OverviewPage extends StatefulWidget {
   const OverviewPage({super.key});
+
+  @override
+  State<OverviewPage> createState() => _OverviewPageState();
+}
+
+class _OverviewPageState extends State<OverviewPage> {
+  @override
+  void initState() {
+    super.initState();
+    refreshTransactions();
+  }
+
+  Future<void> deleteTransaction(int id) async {
+    await FinoraDatabase.instance.deleteFinora(id);
+
+    await refreshTransactions();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -15,83 +34,100 @@ class OverviewPage extends StatelessWidget {
               onPressed: () {
                 Navigator.pushReplacement(
                   context,
-                  MaterialPageRoute(builder: (context) => HomePage()),
+                  MaterialPageRoute(
+                    builder: (context) =>
+                        HomePage(name: '', email: '', phone: ''),
+                  ),
                 );
               },
-              icon: Icon(Icons.arrow_back, size: 30),
+              icon: const Icon(Icons.arrow_back),
             ),
-            Text(
+            const Text(
               'Overview',
               style: TextStyle(fontSize: 23, fontWeight: FontWeight.bold),
             ),
           ],
         ),
       ),
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            TextField(
-              decoration: InputDecoration(
-                hintText: "search transaction",
-                prefixIcon: Icon(Icons.search),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(15),
-                ),
-              ),
-            ),
-            ValueListenableBuilder(
-              valueListenable: transactionsNotifier,
 
-              builder: (context, transactions, child) {
-                return ListView.builder(
+      body: ValueListenableBuilder<List<Map<String, dynamic>>>(
+        valueListenable: transactionsNotifier,
+
+        builder: (context, transactions, child) {
+          return ListView(
+            children: [
+              // BALANCE CHART
+              const BalanceChart(),
+
+              if (transactions.isEmpty)
+                const Padding(
+                  padding: EdgeInsets.all(30),
+                  child: Center(child: Text('No transactions available')),
+                )
+              else
+                ListView.builder(
                   shrinkWrap: true,
-                  physics: NeverScrollableScrollPhysics(),
+                  physics: const NeverScrollableScrollPhysics(),
                   itemCount: transactions.length,
-
                   itemBuilder: (context, index) {
+                    // Your existing transaction item code
+
+                    final transaction = transactions[index];
+
+                    final isIncome = transaction['type'] == 'Income';
+
+                    final amount = (transaction['amount'] as num).toDouble();
+
                     return Container(
-                      margin: EdgeInsets.all(10),
-                      padding: EdgeInsets.all(15),
+                      margin: const EdgeInsets.all(10),
+
+                      padding: const EdgeInsets.all(15),
 
                       decoration: BoxDecoration(
                         color: Colors.purple.shade100,
                         borderRadius: BorderRadius.circular(15),
                       ),
 
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                transactions[index]['title'],
-                                style: TextStyle(
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.bold,
-                                ),
+                      child: ListTile(
+                        leading: CircleAvatar(
+                          child: Text(transaction['title'][0].toUpperCase()),
+                        ),
+
+                        title: Text(
+                          transaction['title'],
+                          style: const TextStyle(fontWeight: FontWeight.bold),
+                        ),
+
+                        subtitle: Text(
+                          '${transaction['subtitle']}\n${transaction['type']}',
+                        ),
+
+                        trailing: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              '${isIncome ? '+' : '-'}₹${amount.toStringAsFixed(2)}',
+                              style: TextStyle(
+                                color: isIncome ? Colors.green : Colors.red,
+                                fontWeight: FontWeight.bold,
                               ),
-
-                              Text(transactions[index]['subtitle']),
-                            ],
-                          ),
-
-                          Text(
-                            '₹${transactions[index]['amount']}',
-                            style: TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.bold,
                             ),
-                          ),
-                        ],
+
+                            IconButton(
+                              onPressed: () {
+                                deleteTransaction(transaction['id'] as int);
+                              },
+                              icon: const Icon(Icons.delete, color: Colors.red),
+                            ),
+                          ],
+                        ),
                       ),
                     );
                   },
-                );
-              },
-            ),
-          ],
-        ),
+                ),
+            ],
+          );
+        },
       ),
     );
   }

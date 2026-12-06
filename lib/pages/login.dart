@@ -25,7 +25,7 @@ class LoginPage extends StatelessWidget {
             onPressed: () {
               Navigator.pushReplacement(
                 context,
-                MaterialPageRoute(builder: (context) => HomePage()),
+                MaterialPageRoute(builder: (context) => HomePage(name: '', email: '', phone: '',)),
               );
             },
             child: Text(

@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 
 # myapp
 
@@ -20,6 +20,6 @@ samples, guidance on mobile development, and a full API reference.
 
 # flutter_counter
 
-=======
+
 # finora_app
->>>>>>> f9b5f0c06a789ce3391e5a49de14c3fc33826af9
+f9b5f0c06a789ce3391e5a49de14c3fc33826af9
