@@ -5,7 +5,16 @@ import 'package:myapp/pages/homepage.dart';
 import 'package:myapp/widget/balance.dart';
 
 class OverviewPage extends StatefulWidget {
-  const OverviewPage({super.key});
+  final String name;
+  final String email;
+  final String phone;
+
+  const OverviewPage({
+    super.key,
+    required this.name,
+    required this.email,
+    required this.phone,
+  });
 
   @override
   State<OverviewPage> createState() => _OverviewPageState();
@@ -35,8 +44,11 @@ class _OverviewPageState extends State<OverviewPage> {
                 Navigator.pushReplacement(
                   context,
                   MaterialPageRoute(
-                    builder: (context) =>
-                        HomePage(name: '', email: '', phone: ''),
+                    builder: (context) => HomePage(
+                      name: widget.name,
+                      email: widget.email,
+                      phone: widget.phone,
+                    ),
                   ),
                 );
               },

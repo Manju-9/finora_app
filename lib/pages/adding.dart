@@ -5,14 +5,22 @@ import 'package:myapp/models/finora.dart';
 import 'package:myapp/pages/homepage.dart';
 
 class AddingPage extends StatefulWidget {
-  const AddingPage({super.key});
+  final String name;
+  final String email;
+  final String phone;
+
+  const AddingPage({
+    super.key,
+    required this.name,
+    required this.email,
+    required this.phone,
+  });
 
   @override
   State<AddingPage> createState() => _AddingPageState();
 }
 
 class _AddingPageState extends State<AddingPage> {
-
   final titleController = TextEditingController();
   final subtitleController = TextEditingController();
   final amountController = TextEditingController();
@@ -30,7 +38,6 @@ class _AddingPageState extends State<AddingPage> {
   }
 
   Future<void> _addTransaction() async {
-
     final title = titleController.text.trim();
     final subtitle = subtitleController.text.trim();
     final amount = double.tryParse(amountController.text.trim());
@@ -40,11 +47,8 @@ class _AddingPageState extends State<AddingPage> {
         amount == null ||
         !amount.isFinite ||
         amount <= 0) {
-
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Enter valid transaction details'),
-        ),
+        const SnackBar(content: Text('Enter valid transaction details')),
       );
 
       return;
@@ -55,7 +59,6 @@ class _AddingPageState extends State<AddingPage> {
     });
 
     try {
-
       // INSERT INTO SQLITE
 
       await FinoraDatabase.instance.insertFinora(
@@ -75,9 +78,7 @@ class _AddingPageState extends State<AddingPage> {
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Transaction added successfully!'),
-        ),
+        const SnackBar(content: Text('Transaction added successfully!')),
       );
 
       // CLEAR FIELDS
@@ -91,18 +92,14 @@ class _AddingPageState extends State<AddingPage> {
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(
-          builder: (context) => const HomePage(name: '', email: '', phone: '',),
+          builder: (context) => const HomePage(name: '', email: '', phone: ''),
         ),
       );
-
     } catch (e) {
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Error: $e')),
-      );
-
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Error: $e')));
     } finally {
-
       if (mounted) {
         setState(() {
           isLoading = false;
@@ -113,9 +110,7 @@ class _AddingPageState extends State<AddingPage> {
 
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
-
       appBar: AppBar(
         title: Row(
           children: [
@@ -123,7 +118,13 @@ class _AddingPageState extends State<AddingPage> {
               onPressed: () {
                 Navigator.pushReplacement(
                   context,
-                  MaterialPageRoute(builder: (context) => HomePage(name: '', email: '', phone: '',)),
+                  MaterialPageRoute(
+                    builder: (context) => HomePage(
+                      name: widget.name,
+                      email: widget.email,
+                      phone: widget.phone,
+                    ),
+                  ),
                 );
               },
               icon: const Icon(Icons.arrow_back),
@@ -138,7 +139,6 @@ class _AddingPageState extends State<AddingPage> {
 
         child: Column(
           children: [
-
             TextField(
               controller: titleController,
               decoration: const InputDecoration(
@@ -182,12 +182,7 @@ class _AddingPageState extends State<AddingPage> {
               ),
 
               items: ['Income', 'Expense'].map((type) {
-
-                return DropdownMenuItem(
-                  value: type,
-                  child: Text(type),
-                );
-
+                return DropdownMenuItem(value: type, child: Text(type));
               }).toList(),
 
               onChanged: (value) {
@@ -208,7 +203,6 @@ class _AddingPageState extends State<AddingPage> {
                   ? const CircularProgressIndicator()
                   : const Text('Add Transaction'),
             ),
-
           ],
         ),
       ),

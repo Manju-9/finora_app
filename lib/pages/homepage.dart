@@ -6,7 +6,7 @@ import 'package:myapp/pages/overview.dart';
 import 'package:myapp/pages/profile.dart';
 
 class HomePage extends StatefulWidget {
- final String name;
+  final String name;
   final String email;
   final String phone;
 
@@ -22,7 +22,6 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-
   @override
   void initState() {
     super.initState();
@@ -218,9 +217,17 @@ class _HomePageState extends State<HomePage> {
           Widget page;
 
           if (value == 1) {
-            page = const OverviewPage();
+            page = OverviewPage(
+              name: widget.name,
+              email: widget.email,
+              phone: widget.phone,
+            );
           } else if (value == 2) {
-            page = const AddingPage();
+            page = AddingPage(
+              name: widget.name,
+              email: widget.email,
+              phone: widget.phone,
+            );
           } else {
             page = ProfilePage(
               name: widget.name,
