@@ -30,7 +30,9 @@ class _OverviewPageState extends State<OverviewPage> {
   Future<void> deleteTransaction(int id) async {
     await FinoraDatabase.instance.deleteFinora(id);
     if (!mounted) return;
-    ScaffoldMessager.of(context).showSnackBar
+    ScaffoldMessager.of(context).showSnackBar(
+      const SnackBar(content: Text('Transaction is deleted'),)
+    );
 
     await refreshTransactions();
   
