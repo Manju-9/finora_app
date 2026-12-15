@@ -59,6 +59,8 @@ class _ProfilePageState extends State<ProfilePage> {
     phoneController.dispose();
     super.dispose();
   }
+
+
   PreferredSizeWidget _buildAppBar() {
     return AppBar(
       title: const Text(
@@ -70,89 +72,21 @@ class _ProfilePageState extends State<ProfilePage> {
         onPressed: () {
           Navigator.pushReplacement(context,
                                     MaterialPageRouter(
-                                      builder: (context) => HomePage(
-                                        name: widget.name,
-                                        email: widget.email,
-                                        phone: widget.phone,
-                                      )
-                                      )
-                                    );
+     builder: (context) => HomePage(
+                  name: widget.name,
+                 email: widget.email,
+               phone: widget.phone,
+                 )
+               )
+            );
         },
         icon: const Icon(Icons.arrow_back,size:30)
         ),
       );
   }
-Widget _buildLogoutButton() {
-  return Align(
-    alignment: Alignment.centerLeft,
-    child: TextButton.icon(
-      onPressed: () {
-        NAvigator.pushReplacement(
-          context,MaterialPageRoute(
-            builder: (context) => LoginPage(),
-          )
-        );
-      }
-      icon: const Icon(Icons.logout_outlined,size: 25,color: Colors.red,)
-      label: const Text(
-          'Logout',
-          style: TextStyle(
-            fontSize: 20,
-            color: Colors.red,
-          ),
-        ),
-    )
-  );
-}
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: _buildAppBar(
 
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(20),
-
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            const SizedBox(height: 20),
-
-            // Profile Image
-            ProfileImagePicker(
-              profileImage: profileImage,
-              onPickImage: pickImage,
-              onRemoveImage: removeImage,
-            ),
-
-             ProfileDetailsForm(
-              nameController: nameController,
-              emailController: emailController,
-              phoneController: phoneController,
-            ),
-
-            const SizedBox(height: 40),
-
-            _buildLogoutButton(),
-          ],
-        ),
-      ),
-    );
-  }
-}
-      class ProfileImagePicker extends StatelessWidget {
-  final File? profileImage;
-  final VoidCallback onPickImage;
-  final VoidCallback onRemoveImage;
-
-  const ProfileImagePicker({
-    super.key,
-    required this.profileImage,
-    required this.onPickImage,
-    required this.onRemoveImage,
-  });
-
-  @override
-  Widget build(BuildContext context) {
+      
+  Widget _buildProfileImage() {
             return PopupMenuButton<String>(
               onSelected: (value) {
                 if (value == 'add') {
@@ -203,27 +137,11 @@ Widget _buildLogoutButton() {
               ),
             );
   }
-      }
+     
 
-            const SizedBox(height: 30),
-class ProfileDetailsForm extends StatelessWidget {
-  final TextEditingController nameController;
-  final TextEditingController emailController;
-  final TextEditingController phoneController;
-
-  const ProfileDetailsForm({
-    super.key,
-    required this.nameController,
-    required this.emailController,
-    required this.phoneController,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-            // Name
-      children: [
-            TextField(
+           
+  Widget _buildName() { 
+TextField(
               controller: nameController,
               decoration: const InputDecoration(
                 labelText: 'Name',
@@ -231,11 +149,11 @@ class ProfileDetailsForm extends StatelessWidget {
                 border: OutlineInputBorder(),
               ),
             ),
+}
 
-            const SizedBox(height: 20),
+Widget _buildEmail(){
 
-            // Email
-            TextField(
+TextField(
               controller: emailController,
               keyboardType: TextInputType.emailAddress,
               decoration: const InputDecoration(
@@ -243,12 +161,10 @@ class ProfileDetailsForm extends StatelessWidget {
                 prefixIcon: Icon(Icons.email),
                 border: OutlineInputBorder(),
               ),
-            ),
+            ),}
 
-            const SizedBox(height: 20),
-
-            // Phone
-            TextField(
+Widget _buildPhonecontroller() {
+TextField(
               controller: phoneController,
               keyboardType: TextInputType.phone,
               decoration: const InputDecoration(
@@ -257,10 +173,62 @@ class ProfileDetailsForm extends StatelessWidget {
                 border: OutlineInputBorder(),
               ),
             ),
+}
 
-            // Logout
-           
+Widget _buildLogoutButton() {
+  return Align(
+    alignment: Alignment.centerLeft,
+    child: TextButton.icon(
+      onPressed: () {
+        NAvigator.pushReplacement(
+          context,MaterialPageRoute(
+            builder: (context) => LoginPage(),
+          )
+        );
+      }
+      icon: const Icon(Icons.logout_outlined,size: 25,color: Colors.red,)
+      label: const Text(
+          'Logout',
+          style: TextStyle(
+            fontSize: 20,
+            color: Colors.red,
+          ),
+        ),
+    )
+  );
+}
+ 
+
+@override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: _buildAppBar(
+
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(20),
+
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            const SizedBox(height: 20),
+
+            // Profile Image
+            _buildProfileImage(),
+const SizedBox(height: 30),
+
+             _buildName(),
+const SizedBox(height: 20),
+             _buildEmail(),
+const SizedBox(height: 20),
+              _buildPhonecontroller()
+
+            const SizedBox(height: 40),
+
+            _buildLogoutButton(),
           ],
+        ),
+      ),
     );
   }
 }
+
