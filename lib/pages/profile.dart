@@ -59,28 +59,55 @@ class _ProfilePageState extends State<ProfilePage> {
     phoneController.dispose();
     super.dispose();
   }
-
+  PreferredSizeWidget _buildAppBar() {
+    return AppBar(
+      title: const Text(
+        'profile',
+        style: TextStyle(fontSize: 23),
+        
+      )
+      leading: IconButton(
+        onPressed: () {
+          Navigator.pushReplacement(context,
+                                    MaterialPageRouter(
+                                      builder: (context) => HomePage(
+                                        name: widget.name,
+                                        email: widget.email,
+                                        phone: widget.phone,
+                                      )
+                                      )
+                                    );
+        },
+        icon: const Icon(Icons.arrow_back,size:30)
+        ),
+      );
+  }
+Widget _buildLogoutButton() {
+  return Align(
+    alignment: Alignment.centerLeft,
+    child: TextButton.icon(
+      onPressed: () {
+        NAvigator.pushReplacement(
+          context,MaterialPageRoute(
+            builder: (context) => LoginPage(),
+          )
+        );
+      }
+      icon: const Icon(Icons.logout_outlined,size: 25,color: Colors.red,)
+      label: const Text(
+          'Logout',
+          style: TextStyle(
+            fontSize: 20,
+            color: Colors.red,
+          ),
+        ),
+    )
+  );
+}
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Profile', style: TextStyle(fontSize: 23)),
-        leading: IconButton(
-          onPressed: () {
-            Navigator.pushReplacement(
-              context,
-              MaterialPageRoute(
-                builder: (context) => HomePage(
-                  name: widget.name,
-                  email: widget.email,
-                  phone: widget.phone,
-                ),
-              ),
-            );
-          },
-          icon: const Icon(Icons.arrow_back, size: 30),
-        ),
-      ),
+      appBar: _buildAppBar(
 
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
@@ -91,7 +118,42 @@ class _ProfilePageState extends State<ProfilePage> {
             const SizedBox(height: 20),
 
             // Profile Image
-            PopupMenuButton<String>(
+            ProfileImagePicker(
+              profileImage: profileImage,
+              onPickImage: pickImage,
+              onRemoveImage: removeImage,
+            ),
+
+             ProfileDetailsForm(
+              nameController: nameController,
+              emailController: emailController,
+              phoneController: phoneController,
+            ),
+
+            const SizedBox(height: 40),
+
+            _buildLogoutButton(),
+          ],
+        ),
+      ),
+    );
+  }
+}
+      class ProfileImagePicker extends StatelessWidget {
+  final File? profileImage;
+  final VoidCallback onPickImage;
+  final VoidCallback onRemoveImage;
+
+  const ProfileImagePicker({
+    super.key,
+    required this.profileImage,
+    required this.onPickImage,
+    required this.onRemoveImage,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+            return PopupMenuButton<String>(
               onSelected: (value) {
                 if (value == 'add') {
                   pickImage();
@@ -139,11 +201,28 @@ class _ProfilePageState extends State<ProfilePage> {
                       )
                     : null,
               ),
-            ),
+            );
+  }
+      }
 
             const SizedBox(height: 30),
+class ProfileDetailsForm extends StatelessWidget {
+  final TextEditingController nameController;
+  final TextEditingController emailController;
+  final TextEditingController phoneController;
 
+  const ProfileDetailsForm({
+    super.key,
+    required this.nameController,
+    required this.emailController,
+    required this.phoneController,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
             // Name
+      children: [
             TextField(
               controller: nameController,
               decoration: const InputDecoration(
@@ -179,32 +258,9 @@ class _ProfilePageState extends State<ProfilePage> {
               ),
             ),
 
-            const SizedBox(height: 40),
-
             // Logout
-            Align(
-              alignment: Alignment.centerLeft,
-              child: TextButton.icon(
-                onPressed: () {
-                  Navigator.pushReplacement(
-                    context,
-                    MaterialPageRoute(builder: (context) => LoginPage()),
-                  );
-                },
-                icon: const Icon(
-                  Icons.logout_outlined,
-                  size: 25,
-                  color: Colors.red,
-                ),
-                label: const Text(
-                  'Logout',
-                  style: TextStyle(fontSize: 20, color: Colors.red),
-                ),
-              ),
-            ),
+           
           ],
-        ),
-      ),
     );
   }
 }
