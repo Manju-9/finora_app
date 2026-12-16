@@ -21,21 +21,22 @@ class OverviewPage extends StatefulWidget {
 }
 
 class _OverviewPageState extends State<OverviewPage> {
+  bool isChecked = false;
+  Set<int> checkedTransactions = {};
   @override
   void initState() {
     super.initState();
     refreshTransactions();
   }
-Final isChecked = false;
+
   Future<void> deleteTransaction(int id) async {
     await FinoraDatabase.instance.deleteFinora(id);
-    if (!mounted) return;
-    ScaffoldMessager.of(context).showSnackBar(
-      const SnackBar(content: Text('Transaction is deleted'),)
-    );
+    // if (!mounted) return;
+    // ScaffoldMessager.of(context).showSnackBar(
+    //   const SnackBar(content: Text('Transaction is deleted'),)
+    // );
 
     await refreshTransactions();
-  
   }
 
   @override
@@ -75,7 +76,6 @@ Final isChecked = false;
             children: [
               // BALANCE CHART
               const BalanceChart(),
-
               if (transactions.isEmpty)
                 const Padding(
                   padding: EdgeInsets.all(30),
@@ -94,7 +94,7 @@ Final isChecked = false;
                     final isIncome = transaction['type'] == 'Income';
 
                     final amount = (transaction['amount'] as num).toDouble();
-
+                    
                     return Container(
                       margin: const EdgeInsets.all(10),
 
@@ -104,6 +104,22 @@ Final isChecked = false;
                         color: Colors.purple.shade100,
                         borderRadius: BorderRadius.circular(15),
                       ),
+                    child: Row(
+                      children: [
+                        Checkbox(
+                            value: checkedTransactions.contains(transaction['id']),
+                            key: ValueKey(transaction['id']),
+                            onChanged: (bool? newValue) {
+                              setState(() {
+                                if (newValue == true) {
+                                  checkedTransactions.add(transaction['id'] as int);
+                                } else {
+                                  checkedTransactions.remove(transaction['id']);
+                                }
+                              });
+                            },
+                          ),
+                     Expanded(
 
                       child: ListTile(
                         leading: CircleAvatar(
@@ -136,17 +152,12 @@ Final isChecked = false;
                               },
                               icon: const Icon(Icons.delete, color: Colors.red),
                             ),
-                            Checkbox(
-                              value: isChecked,
-                              onChanged: (bool? newValue) {
-                                setState(() {
-                                  isChecked = newValue!;
-                                });
-                              },
-                            ),
                           ],
                         ),
-                      ),
+                        ),
+                      ), 
+                      ],
+                    )
                     );
                   },
                 ),
