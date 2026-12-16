@@ -26,7 +26,7 @@ class _OverviewPageState extends State<OverviewPage> {
     super.initState();
     refreshTransactions();
   }
-
+Final isChecked = false;
   Future<void> deleteTransaction(int id) async {
     await FinoraDatabase.instance.deleteFinora(id);
     if (!mounted) return;
@@ -136,6 +136,14 @@ class _OverviewPageState extends State<OverviewPage> {
                               },
                               icon: const Icon(Icons.delete, color: Colors.red),
                             ),
+                            Checkbox(
+                              value: isChecked,
+                              onChanged: (bool? newValue) {
+                                setState(() {
+                                  isChecked = newValue!;
+                                });
+                              },
+                            )
                           ],
                         ),
                       ),
