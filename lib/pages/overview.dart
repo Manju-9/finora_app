@@ -143,7 +143,7 @@ Final isChecked = false;
                                   isChecked = newValue!;
                                 });
                               },
-                            )
+                            ),
                           ],
                         ),
                       ),
